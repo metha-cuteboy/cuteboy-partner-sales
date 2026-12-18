@@ -1,0 +1,400 @@
+{
+ "note": "ยอด Event จากไฟล์ CuteBoy x RO Fest (ราคารวม VAT หลังหักส่วนลด ITEMCODE BUNDLE เฉลี่ยตามสัดส่วนยอดสินค้า)",
+ "source": "https://docs.google.com/spreadsheets/d/1vJK73XEK75P05B0FWTrQJ9ctXQuQSIw9hEUaHpeaD-4",
+ "event_channel": "Event / POS",
+ "move_to": "Online Store",
+ "adjust_date": "2026-11-07",
+ "event_rows": [
+  [
+   "2026-11-07",
+   "Asura Strike [Washed] T-Shirt",
+   "2XL",
+   6.0,
+   4717.74
+  ],
+  [
+   "2026-11-07",
+   "Asura Strike [Washed] T-Shirt",
+   "3XL",
+   2.0,
+   1572.58
+  ],
+  [
+   "2026-11-07",
+   "Asura Strike [Washed] T-Shirt",
+   "L",
+   12.0,
+   9435.49
+  ],
+  [
+   "2026-11-07",
+   "Asura Strike [Washed] T-Shirt",
+   "M",
+   9.0,
+   7076.62
+  ],
+  [
+   "2026-11-07",
+   "Asura Strike [Washed] T-Shirt",
+   "XL",
+   6.0,
+   4717.74
+  ],
+  [
+   "2026-11-07",
+   "BS Failed Attemp [Light Grey] T-Shirt",
+   "2XL",
+   2.0,
+   1572.58
+  ],
+  [
+   "2026-11-07",
+   "BS Failed Attemp [Light Grey] T-Shirt",
+   "3XL",
+   2.0,
+   1572.58
+  ],
+  [
+   "2026-11-07",
+   "BS Failed Attemp [Light Grey] T-Shirt",
+   "L",
+   2.0,
+   1572.58
+  ],
+  [
+   "2026-11-07",
+   "BS Failed Attemp [Light Grey] T-Shirt",
+   "M",
+   5.0,
+   3931.45
+  ],
+  [
+   "2026-11-07",
+   "BS Failed Attemp [Light Grey] T-Shirt",
+   "XL",
+   4.0,
+   3145.16
+  ],
+  [
+   "2026-11-07",
+   "Bowling Bash [Brown] Jersey",
+   "2XL",
+   4.0,
+   4415.94
+  ],
+  [
+   "2026-11-07",
+   "Bowling Bash [Brown] Jersey",
+   "3XL",
+   1.0,
+   1103.98
+  ],
+  [
+   "2026-11-07",
+   "Bowling Bash [Brown] Jersey",
+   "L",
+   7.0,
+   7727.89
+  ],
+  [
+   "2026-11-07",
+   "Bowling Bash [Brown] Jersey",
+   "M",
+   3.0,
+   3311.95
+  ],
+  [
+   "2026-11-07",
+   "Bowling Bash [Brown] Jersey",
+   "S",
+   1.0,
+   1103.98
+  ],
+  [
+   "2026-11-07",
+   "Bowling Bash [Brown] Jersey",
+   "XL",
+   4.0,
+   4415.94
+  ],
+  [
+   "2026-11-07",
+   "CHUBTHEEMEEBAI [Navy] T-Shirt",
+   "2XL",
+   2.0,
+   1572.58
+  ],
+  [
+   "2026-11-07",
+   "CHUBTHEEMEEBAI [Navy] T-Shirt",
+   "3XL",
+   1.0,
+   786.29
+  ],
+  [
+   "2026-11-07",
+   "CHUBTHEEMEEBAI [Navy] T-Shirt",
+   "L",
+   6.0,
+   4717.74
+  ],
+  [
+   "2026-11-07",
+   "CHUBTHEEMEEBAI [Navy] T-Shirt",
+   "M",
+   6.0,
+   4717.74
+  ],
+  [
+   "2026-11-07",
+   "CHUBTHEEMEEBAI [Navy] T-Shirt",
+   "S",
+   3.0,
+   2358.87
+  ],
+  [
+   "2026-11-07",
+   "CHUBTHEEMEEBAI [Navy] T-Shirt",
+   "XL",
+   7.0,
+   5504.04
+  ],
+  [
+   "2026-11-07",
+   "Class 2ⁿᵈ [White] Mug",
+   "-",
+   29.0,
+   13589.33
+  ],
+  [
+   "2026-11-07",
+   "Classic Card Wallet Magsafe",
+   "Blue",
+   5.0,
+   1945.87
+  ],
+  [
+   "2026-11-07",
+   "Classic Card Wallet Magsafe",
+   "Green",
+   5.0,
+   1945.87
+  ],
+  [
+   "2026-11-07",
+   "Classic Card Wallet Magsafe",
+   "Pink",
+   6.0,
+   2335.05
+  ],
+  [
+   "2026-11-07",
+   "Cloaking [Black] Hoodie Jacket",
+   "2XL",
+   4.0,
+   6004.4
+  ],
+  [
+   "2026-11-07",
+   "Cloaking [Black] Hoodie Jacket",
+   "L",
+   10.0,
+   15011.01
+  ],
+  [
+   "2026-11-07",
+   "Cloaking [Black] Hoodie Jacket",
+   "M",
+   12.0,
+   18013.21
+  ],
+  [
+   "2026-11-07",
+   "Cloaking [Black] Hoodie Jacket",
+   "XL",
+   5.0,
+   7505.5
+  ],
+  [
+   "2026-11-07",
+   "Guild WoE [Black] T-Shirt",
+   "2XL",
+   2.0,
+   1572.58
+  ],
+  [
+   "2026-11-07",
+   "Guild WoE [Black] T-Shirt",
+   "3XL",
+   1.0,
+   786.29
+  ],
+  [
+   "2026-11-07",
+   "Guild WoE [Black] T-Shirt",
+   "L",
+   8.0,
+   6290.33
+  ],
+  [
+   "2026-11-07",
+   "Guild WoE [Black] T-Shirt",
+   "M",
+   5.0,
+   3931.45
+  ],
+  [
+   "2026-11-07",
+   "Guild WoE [Black] T-Shirt",
+   "S",
+   4.0,
+   3145.16
+  ],
+  [
+   "2026-11-07",
+   "Guild WoE [Black] T-Shirt",
+   "XL",
+   22.0,
+   17298.4
+  ],
+  [
+   "2026-11-07",
+   "Guild WoE [Two-Tone] T-Shirt",
+   "2XL",
+   1.0,
+   786.29
+  ],
+  [
+   "2026-11-07",
+   "Guild WoE [Two-Tone] T-Shirt",
+   "L",
+   3.0,
+   2358.87
+  ],
+  [
+   "2026-11-07",
+   "Guild WoE [Two-Tone] T-Shirt",
+   "M",
+   5.0,
+   3931.45
+  ],
+  [
+   "2026-11-07",
+   "Guild WoE [Two-Tone] T-Shirt",
+   "S",
+   2.0,
+   1572.58
+  ],
+  [
+   "2026-11-07",
+   "Guild WoE [Two-Tone] T-Shirt",
+   "XL",
+   4.0,
+   3145.16
+  ],
+  [
+   "2026-11-07",
+   "Hawk of The Hunt [Black] Jersey",
+   "2XL",
+   7.0,
+   7727.89
+  ],
+  [
+   "2026-11-07",
+   "Hawk of The Hunt [Black] Jersey",
+   "3XL",
+   2.0,
+   2207.97
+  ],
+  [
+   "2026-11-07",
+   "Hawk of The Hunt [Black] Jersey",
+   "L",
+   4.0,
+   4415.94
+  ],
+  [
+   "2026-11-07",
+   "Hawk of The Hunt [Black] Jersey",
+   "M",
+   1.0,
+   1103.98
+  ],
+  [
+   "2026-11-07",
+   "Hawk of The Hunt [Black] Jersey",
+   "S",
+   2.0,
+   2207.97
+  ],
+  [
+   "2026-11-07",
+   "Hawk of The Hunt [Black] Jersey",
+   "XL",
+   6.0,
+   6623.9
+  ],
+  [
+   "2026-11-07",
+   "Ragnarok Classic Mouse Pad",
+   "-",
+   20.0,
+   12723.61
+  ],
+  [
+   "2026-11-07",
+   "Raise UR Poring [Washed] Cap",
+   "-",
+   66.0,
+   30927.44
+  ],
+  [
+   "2026-11-07",
+   "Storm Gust [Blue] Jersey",
+   "2XL",
+   1.0,
+   1103.98
+  ],
+  [
+   "2026-11-07",
+   "Storm Gust [Blue] Jersey",
+   "L",
+   28.0,
+   30911.55
+  ],
+  [
+   "2026-11-07",
+   "Storm Gust [Blue] Jersey",
+   "M",
+   3.0,
+   3311.95
+  ],
+  [
+   "2026-11-07",
+   "Storm Gust [Blue] Jersey",
+   "S",
+   11.0,
+   12143.82
+  ],
+  [
+   "2026-11-07",
+   "Storm Gust [Blue] Jersey",
+   "XL",
+   3.0,
+   3311.95
+  ],
+  [
+   "2026-11-07",
+   "Twin Poring [Navy] Mug",
+   "-",
+   23.0,
+   10777.79
+  ]
+ ],
+ "event_orders": [
+  [
+   "2026-11-07",
+   85
+  ]
+ ]
+}
