@@ -214,6 +214,7 @@ async function load(){
       throw new Error(t.includes("invalid_token") ? "ลิงก์นี้ไม่ถูกต้องหรือถูกปิดแล้ว — กรุณาติดต่อ CuteBoy" : "โหลดข้อมูลไม่สำเร็จ ("+r.status+") ลองรีเฟรชอีกครั้ง");
     }
     DATA = await r.json();
+    await applyAdjust(DATA);
     prodMap = Object.fromEntries(DATA.products.map(p=>[p.id,p]));
     const present = new Set(DATA.rows.map(r=>r[2]));
     channels = CH_ORDER.filter(c=>present.has(c));
@@ -229,6 +230,38 @@ async function load(){
     $("#state").innerHTML = '<div class="err">'+esc(e.message)+'</div>';
     $("#updated").textContent = "";
   }finally{ $("#refresh").disabled = false; }
+}
+
+/* ---------- ปรับยอดเฉพาะหน้าที่ partner เห็น (ไม่แตะข้อมูลใน Supabase) ----------
+   ถ้ามีไฟล์ adjust/<ชื่อ dashboard แบบ slug>.json:
+   • แทนยอดช่องทาง Event ด้วยยอดจากไฟล์ (event_rows)
+   • ส่วนต่างต่อสินค้า โยกไปช่องทาง move_to → ยอดรวมต่อสินค้าและยอด Total เท่าเดิม */
+const ADJ_HIDDEN_SIZE = "__adj";
+function slugify(t){ return String(t).toLowerCase().replace(/[^a-z0-9\u0E00-\u0E7F]+/g,"-").replace(/^-|-$/g,""); }
+async function applyAdjust(D){
+  let a;
+  try{ const r = await fetch("adjust/"+slugify(D.title)+".json",{cache:"no-store"}); if(!r.ok) return; a = await r.json(); }catch(e){ return; }
+  const EV = a.event_channel || "Event / POS", TO = a.move_to || "Online Store", AD = a.adjust_date;
+  const idByName = Object.fromEntries(D.products.map(p=>[p.name.trim().toLowerCase(), p.id]));
+  const before = {}, after = {};
+  const add = (m,id,q,n)=>{ const x = m[id] ||= [0,0]; x[0]+=q; x[1]+=n; };
+  D.rows.filter(r=>r[2]===EV).forEach(r=>add(before,r[1],r[4],r[5]));
+  const newEv = [];
+  for(const [d,name,sz,q,n] of a.event_rows){
+    const id = idByName[String(name).trim().toLowerCase()];
+    if(id==null){ console.warn("adjust: ไม่พบสินค้า", name); continue; }
+    newEv.push([d,id,EV,sz,q,n]); add(after,id,q,n);
+  }
+  const moved = [];
+  new Set([...Object.keys(before),...Object.keys(after)]).forEach(k=>{
+    const b = before[k]||[0,0], f = after[k]||[0,0], dq = b[0]-f[0], dn = Math.round((b[1]-f[1])*100)/100;
+    if(dq||dn) moved.push([AD,+k,TO,ADJ_HIDDEN_SIZE,dq,dn]);
+  });
+  const evOrdBefore = D.orders.filter(o=>o[1]===EV).reduce((s,o)=>s+o[2],0);
+  const evOrdAfter = a.event_orders.reduce((s,o)=>s+o[1],0);
+  D.rows = D.rows.filter(r=>r[2]!==EV).concat(newEv, moved).sort((x,y)=>x[0]<y[0]?-1:x[0]>y[0]?1:0);
+  D.orders = D.orders.filter(o=>o[1]!==EV).concat(a.event_orders.map(([d,n])=>[d,EV,n]));
+  if(evOrdBefore!==evOrdAfter) D.orders.push([AD,TO,evOrdBefore-evOrdAfter]);
 }
 
 function buildChannelFilter(){
@@ -274,7 +307,7 @@ function render(){
   // products
   const P = {};
   DATA.products.forEach(p=>P[p.id]={id:p.id,name:p.name,img:p.img,qty:0,net:0,last:"",sizes:{}});
-  rows.forEach(([d,pid,ch,sz,q,n])=>{ const p=P[pid]; if(!p) return; p.qty+=q; p.net+=n; if(d>p.last) p.last=d; p.sizes[sz]=(p.sizes[sz]||0)+q; });
+  rows.forEach(([d,pid,ch,sz,q,n])=>{ const p=P[pid]; if(!p) return; p.qty+=q; p.net+=n; if(d>p.last) p.last=d; if(sz!==ADJ_HIDDEN_SIZE) p.sizes[sz]=(p.sizes[sz]||0)+q; });
   const plist = Object.values(P).filter(p=>p.qty>0 || ui.range==="all");
   const top = [...plist].sort((a,b)=>b.qty-a.qty)[0];
   $("#kTop").textContent = top && top.qty ? top.name : "–";
@@ -379,7 +412,7 @@ function renderProducts(plist, total){
       '<td class="num hide-sm"><div class="bar share" style="display:inline-block;vertical-align:middle"><i style="width:'+pct+'%;background:var(--s1)"></i></div> <span class="muted">'+pct.toFixed(0)+'%</span></td>'+
       '<td class="num hide-sm muted">'+(p.last?thDate(p.last):"–")+'</td></tr>';
     if(ui.open.has(p.id)){
-      const sz = Object.entries(p.sizes).sort((a,b)=>sizeIdx(a[0])-sizeIdx(b[0]));
+      const sz = Object.entries(p.sizes).filter(([,q])=>q>0).sort((a,b)=>sizeIdx(a[0])-sizeIdx(b[0]));
       row += '<tr><td colspan="5"><div class="sizes">'+(sz.length? sz.map(([s,q])=>'<span>'+esc(s==="-"?"ไม่ระบุไซส์":s)+' · '+fmtN(q)+'</span>').join("") : '<span>ไม่มียอดในช่วงนี้</span>')+'</div></td></tr>';
     }
     return row;
